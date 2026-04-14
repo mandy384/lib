@@ -1,54 +1,107 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Library Seat Management</title>
+  <title>Wisdom Nest Layout</title>
+
   <style>
     body {
       font-family: Arial;
       text-align: center;
     }
-    .seat {
-      width: 50px;
-      height: 50px;
-      margin: 5px;
-      display: inline-block;
-      line-height: 50px;
-      color: white;
-      cursor: pointer;
-      border-radius: 8px;
+
+    .container {
+      width: 90%;
+      margin: auto;
     }
-    .empty {
-      background-color: green;
+
+    /* Top row */
+    .row1 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
     }
-    .occupied {
-      background-color: red;
+
+    /* Blocks */
+    .block {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .left {
+      grid-template-columns: repeat(4, 70px);
+      float: left;
+    }
+
+    .right {
+      grid-template-columns: repeat(3, 70px);
+      float: right;
+    }
+
+    /* Boxes */
+    .box {
+      border: 2px solid black;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Clear float */
+    .clearfix {
+      clear: both;
     }
   </style>
-</head>
 
+</head>
 <body>
 
-<h1>Library Seat Status</h1>
+<h2>Wisdom Nest</h2>
 
-<div id="seats"></div>
+<div class="container">
 
-<script>
-  let totalSeats = 64;
-  let seatsDiv = document.getElementById("seats");
+  <!-- Top Row -->
+  <div class="row1">
+    <div class="box">8</div><div class="box">7</div><div class="box">6</div><div class="box">5</div>
+    <div class="box">4</div><div class="box">3</div><div class="box">2</div><div class="box">1</div>
+  </div>
 
-  for (let i = 1; i <= totalSeats; i++) {
-    let seat = document.createElement("div");
-    seat.classList.add("seat", "empty");
-    seat.innerText = i;
+  <!-- Left Block -->
+  <div class="block left">
+    <div class="box">9</div><div class="box">10</div><div class="box">11</div><div class="box">12</div>
+    <div class="box">22</div><div class="box">21</div><div class="box">20</div><div class="box">19</div>
 
-    seat.onclick = function() {
-      seat.classList.toggle("occupied");
-      seat.classList.toggle("empty");
-    };
+    <div class="box">23</div><div class="box">24</div><div class="box">25</div>
+    <div class="box">35</div><div class="box">34</div><div class="box">33</div><div class="box">32</div>
 
-    seatsDiv.appendChild(seat);
-  }
-</script>
+    <div class="box">36</div><div class="box">37</div><div class="box">38</div><div class="box">39</div>
+    <div class="box">48</div><div class="box">47</div><div class="box">46</div>
+
+    <div class="box">49</div><div class="box">50</div><div class="box">51</div>
+
+    <div class="box">60</div><div class="box">59</div><div class="box">58</div><div class="box">57</div>
+  </div>
+
+  <!-- Right Block -->
+  <div class="block right">
+    <div class="box">13</div><div class="box">14</div><div class="box">15</div>
+    <div class="box">18</div><div class="box">17</div><div class="box">16</div>
+
+    <div class="box">26</div><div class="box">27</div><div class="box">28</div>
+    <div class="box">31</div><div class="box">30</div><div class="box">29</div>
+
+    <div class="box">40</div><div class="box">41</div><div class="box">42</div>
+    <div class="box">45</div><div class="box">44</div><div class="box">43</div>
+
+    <div class="box">52</div><div class="box">53</div><div class="box">54</div>
+
+    <div class="box">56</div><div class="box">55</div>
+  </div>
+
+  <div class="clearfix"></div>
+
+</div>
 
 </body>
 </html>
